@@ -1,1 +1,90 @@
+@import 'tokens';
 
+@mixin onDesktop {
+  @media (min-width: 1000px) {
+    @content;
+  }
+}
+
+@mixin onBigDesktop {
+  @media (min-width: 1500px) {
+    @content;
+  }
+}
+
+html {
+  font-family: Arial, Helvetica, sans-serif;
+}
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.people {
+  --columns: 2; 
+
+  display: grid;
+  gap: $person-row-gap $person-column-gap;
+  grid-template-columns: repeat(var(--columns), $person-width);
+  margin-top: $people-margin-top;
+  margin-inline: $people-margin-inline;
+  margin-bottom: $people-margin-bottom;
+  justify-content: center;
+
+  @include onDesktop {
+    --columns: 4;
+    margin-bottom: 197px;
+  }
+}
+
+.person {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  width: $person-width;
+  height: $person-height;
+}
+.person__photo {
+  position: relative;
+  margin-bottom: 8px;
+}
+.person__img {
+  width: $person-width;
+  height: 200px;
+  border-radius: 50%;
+}
+
+.person__rank {
+  position: absolute;
+  background-color: white;
+  color: $second-color-text;
+  font-size: $main-font-size;
+  line-height: 100%;
+  letter-spacing: 0%;
+  font-weight: 700;
+  width: 32px;
+  height: 32px;
+  top: 84px;
+  right: 10px;
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.person__name {
+font-family: Arial;
+font-weight: 700;
+font-size: $big-font-size;
+line-height: 100%;
+letter-spacing: 0%;
+text-align: center;
+color: $main-color-text;
+
+}
+
+.person__extra {
+  display: none;
+}
